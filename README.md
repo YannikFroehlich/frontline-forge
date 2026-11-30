@@ -1,4 +1,4 @@
-# Frontline Forge (Arbeitstitel)
+# YFFrontlineForge
 
 Android-Actionspiel: Waffenplattform fährt automatisch eine Bahn entlang, der Spieler lenkt, wählt Tore und baut zwischen den Läufen ein modulares Arsenal auf.
 
@@ -30,7 +30,7 @@ Die Version steht ausschließlich in [version.txt](version.txt) und muss vor jed
 
 Technik: Godot 4 (Version in [.godot-version](.godot-version)), GDScript. Einrichtung: [docs/SETUP.md](docs/SETUP.md).
 
-Testversion bauen und aufs angeschlossene Handy installieren. Sie heißt „Frontline Forge Dev“, hat einen eigenen Paketnamen, läuft neben der Release-Version und prüft nicht auf Updates:
+Testversion bauen und aufs angeschlossene Handy installieren. Sie heißt „YFFrontlineForge Dev“, hat einen eigenen Paketnamen, läuft neben der Release-Version und prüft nicht auf Updates:
 
 ```powershell
 godot_console --headless --path . --export-debug "Android Dev" build/frontline-forge-dev.apk
