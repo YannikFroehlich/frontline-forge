@@ -21,7 +21,6 @@ var _shield: Label
 var _stats: Label
 var _toast: Label
 var _toast_time := 0.0
-var _fps: Label
 var _result: PanelContainer
 var _result_title: Label
 var _result_text: Label
@@ -104,10 +103,6 @@ func _ready() -> void:
 	_stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(_stats)
 
-	_fps = _label(18, DIM)
-	_fps.position = Vector2(24.0, 136.0)
-	add_child(_fps)
-
 	_build_result()
 	_build_pause()
 
@@ -115,7 +110,6 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_toast_time = maxf(_toast_time - delta, 0.0)
 	_toast.modulate.a = clampf(_toast_time / 0.4, 0.0, 1.0)
-	_fps.text = "%d FPS" % Engine.get_frames_per_second()
 
 
 func set_shield(value: int, maximum: int) -> void:
