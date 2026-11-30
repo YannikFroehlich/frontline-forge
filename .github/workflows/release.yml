@@ -30,8 +30,9 @@ jobs:
           if git rev-parse -q --verify "refs/tags/v$v" >/dev/null; then
             echo "::error::Tag v$v existiert bereits."; exit 1
           fi
-          # Version code must always grow: number of commits on main.
-          code=$(git rev-list --count HEAD)
+          # Version code must always grow, across stable (main) and beta (develop, beta.yml) builds:
+          # minutes since 2026-01-01 UTC at build time. A release built after a beta is newer than it.
+          code=$(( ($(date -u +%s) - 1767225600) / 60 ))
           sed -i "s|^version/code=.*|version/code=$code|; s|^version/name=.*|version/name=\"$v\"|" export_presets.cfg
           grep -E '^version/(code|name)=' export_presets.cfg
           echo "VERSION=$v" >> "$GITHUB_ENV"
