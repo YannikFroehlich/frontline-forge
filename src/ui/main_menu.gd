@@ -122,7 +122,7 @@ func _top_bar() -> Control:
 	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	row.add_child(logo)
-	var title := _label("FRONTLINE FORGE", "TitleLabel")
+	var title := _label("YFFRONTLINEFORGE", "TitleLabel")
 	title.add_theme_font_size_override("font_size", 30)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
